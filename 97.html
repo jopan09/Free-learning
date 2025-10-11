@@ -1,0 +1,342 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster Academy v1.0 - Professional Programming Education by BURGERSNET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .lesson-card:hover {
+            transform: translateY(-2px);
+            transition: transform 0.2s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .completed {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .current {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+        .locked {
+            opacity: 0.5;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .card-shadow:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-full">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">&lt;/&gt;</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-900">CodeMaster Academy <span class="text-sm text-blue-600">v1.0</span></h1>
+                            <p class="text-xs text-gray-500">by <span class="font-semibold text-orange-600">BURGERSNET</span> Community</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="hidden md:flex items-center space-x-4 text-sm">
+                        <div class="flex items-center space-x-2 bg-orange-50 px-3 py-1 rounded-full">
+                            <div class="w-4 h-4 bg-orange-500 rounded-full"></div>
+                            <span class="text-orange-700 font-medium">Day Streak: <span id="streak">7</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-yellow-50 px-3 py-1 rounded-full">
+                            <div class="w-4 h-4 bg-yellow-500 rounded-full"></div>
+                            <span class="text-yellow-700 font-medium">Points: <span id="gems">150</span></span>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 bg-gradient-to-r from-gray-600 to-gray-700 rounded-full flex items-center justify-center text-white font-bold">
+                        JS
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div id="heroSection" class="hero-gradient text-white py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Master Programming from Zero to Professional</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Learn programming languages step-by-step with our beginner-friendly, interactive lessons. No prior experience required.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8 mb-8">
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center">
+                        <span class="text-green-800 font-bold text-sm">✓</span>
+                    </div>
+                    <span>100% Beginner Friendly</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center">
+                        <span class="text-green-800 font-bold text-sm">✓</span>
+                    </div>
+                    <span>Interactive Learning</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center">
+                        <span class="text-green-800 font-bold text-sm">✓</span>
+                    </div>
+                    <span>Real-World Skills</span>
+                </div>
+            </div>
+            <button id="startLearningBtn" class="bg-white text-purple-600 font-bold py-4 px-8 rounded-lg text-lg hover:bg-gray-100 transition-colors shadow-lg">
+                Start Learning Today - It's Free!
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+        <!-- Language Selection -->
+        <div id="languageSelection" class="mb-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Choose Your First Programming Language</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Don't worry if you're completely new to programming! Each language is taught from the very basics, assuming no prior knowledge. Pick the one that interests you most.</p>
+                <div class="mt-6">
+                    <button id="showTheoryBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                        📚 Read About Programming Languages First
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="language-card card-shadow bg-white rounded-xl p-6 cursor-pointer transition-all duration-300 border border-gray-100" data-lang="javascript">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-xl flex items-center justify-center mb-3">
+                            <span class="text-black font-bold text-xl">JS</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-gray-900 mb-2">JavaScript</h3>
+                        <p class="text-sm text-gray-600 mb-3">Perfect for beginners - Build websites and web apps</p>
+                        <div class="text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full inline-block">
+                            Most Popular for Beginners
+                        </div>
+                    </div>
+                </div>
+                <div class="language-card card-shadow bg-white rounded-xl p-6 cursor-pointer transition-all duration-300 border border-gray-100" data-lang="python">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-3">
+                            <span class="text-white font-bold text-xl">PY</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-gray-900 mb-2">Python</h3>
+                        <p class="text-sm text-gray-600 mb-3">Easy to learn - Great for AI, data science, and automation</p>
+                        <div class="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-full inline-block">
+                            Easiest to Start With
+                        </div>
+                    </div>
+                </div>
+                <div class="language-card card-shadow bg-white rounded-xl p-6 cursor-pointer transition-all duration-300 border border-gray-100" data-lang="java">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-3">
+                            <span class="text-white font-bold text-xl">JV</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-gray-900 mb-2">Java</h3>
+                        <p class="text-sm text-gray-600 mb-3">Build large applications and Android apps</p>
+                        <div class="text-xs text-orange-600 bg-orange-50 px-2 py-1 rounded-full inline-block">
+                            Great for Career Growth
+                        </div>
+                    </div>
+                </div>
+                <div class="language-card card-shadow bg-white rounded-xl p-6 cursor-pointer transition-all duration-300 border border-gray-100" data-lang="cpp">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-3">
+                            <span class="text-white font-bold text-lg">C++</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-gray-900 mb-2">C++</h3>
+                        <p class="text-sm text-gray-600 mb-3">Build games, operating systems, and high-performance apps</p>
+                        <div class="text-xs text-purple-600 bg-purple-50 px-2 py-1 rounded-full inline-block">
+                            For Advanced Projects
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theory Section -->
+        <div id="theorySection" class="hidden mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button id="theoryBackBtn" class="text-blue-600 hover:text-blue-800 font-medium">← Back to Language Selection</button>
+                    <h2 class="text-2xl font-bold text-gray-900">Programming Languages Guide</h2>
+                    <div></div>
+                </div>
+                
+                <div class="text-center mb-8">
+                    <p class="text-lg text-gray-600 max-w-4xl mx-auto">
+                        New to programming? This guide will help you understand what each language is used for, 
+                        how difficult it is to learn, and what kind of projects you can build with it.
+                    </p>
+                </div>
+
+                <!-- Theory Navigation -->
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button class="theory-nav-btn bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg font-medium hover:bg-yellow-200 transition-colors" data-theory="javascript">JavaScript</button>
+                    <button class="theory-nav-btn bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-medium hover:bg-blue-200 transition-colors" data-theory="python">Python</button>
+                    <button class="theory-nav-btn bg-red-100 text-red-800 px-4 py-2 rounded-lg font-medium hover:bg-red-200 transition-colors" data-theory="java">Java</button>
+                    <button class="theory-nav-btn bg-purple-100 text-purple-800 px-4 py-2 rounded-lg font-medium hover:bg-purple-200 transition-colors" data-theory="cpp">C++</button>
+                </div>
+
+                <!-- Theory Content -->
+                <div id="theoryContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Path -->
+        <div id="learningPath" class="hidden">
+            <div class="bg-white rounded-xl shadow-sm border p-6 mb-8">
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                    <button id="backBtn" class="flex items-center space-x-2 text-blue-600 hover:text-blue-800 font-medium">
+                        <span>←</span>
+                        <span>Choose Different Language</span>
+                    </button>
+                    <div class="text-center flex-1">
+                        <h2 id="currentLanguage" class="text-2xl font-bold text-gray-900 mb-2"></h2>
+                        <p class="text-gray-600 mb-3">Complete beginner course - No experience needed!</p>
+                        <div class="w-full max-w-md mx-auto bg-gray-200 rounded-full h-3">
+                            <div id="overallProgress" class="progress-bar bg-gradient-to-r from-green-400 to-green-500 h-3 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <div class="bg-blue-50 px-4 py-2 rounded-lg">
+                            <p class="text-sm font-medium text-blue-800">Learning Level <span id="currentLevel">1</span></p>
+                            <p class="text-xs text-blue-600"><span id="completedLessons">0</span>/<span id="totalLessons">8</span> lessons completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Grid -->
+            <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Lessons will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Lesson Content -->
+        <div id="lessonContent" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <!-- Lesson Header -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <button id="lessonBackBtn" class="text-blue-600 hover:text-blue-800">← Back to Path</button>
+                        <div class="text-center">
+                            <h3 id="lessonTitle" class="text-xl font-bold text-gray-800"></h3>
+                            <div class="w-48 bg-gray-200 rounded-full h-2 mt-2">
+                                <div id="lessonProgress" class="progress-bar bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-600">Question <span id="currentQuestion">1</span>/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                    <div id="questionContent">
+                        <!-- Question content will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Answer Options -->
+                <div id="answerOptions" class="space-y-4 mb-6">
+                    <!-- Answer options will be populated by JavaScript -->
+                </div>
+
+                <!-- Check Button -->
+                <div class="text-center">
+                    <button id="checkBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Check Answer
+                    </button>
+                </div>
+
+                <!-- Result Feedback -->
+                <div id="resultFeedback" class="hidden mt-6 p-6 rounded-xl">
+                    <div class="text-center">
+                        <div id="resultIcon" class="text-4xl mb-2"></div>
+                        <h4 id="resultTitle" class="text-xl font-bold mb-2"></h4>
+                        <p id="resultMessage" class="text-gray-600 mb-4"></p>
+                        <button id="continueBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Section -->
+        <div id="communitySection" class="bg-gradient-to-r from-orange-500 to-red-500 text-white py-16 mt-16">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <div class="mb-8">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center mb-4">
+                        <span class="text-orange-500 font-bold text-2xl">&lt;/&gt;</span>
+                    </div>
+                    <h2 class="text-4xl font-bold mb-4">Built by BURGERSNET Community</h2>
+                    <p class="text-xl opacity-90 max-w-3xl mx-auto mb-8">
+                        CodeMaster Academy v1.0 is proudly developed by the BURGERSNET community - 
+                        passionate developers who believe programming education should be accessible, 
+                        fun, and completely free for everyone.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                        <div class="text-3xl mb-3">👥</div>
+                        <h3 class="font-bold text-lg mb-2">Open Source Community</h3>
+                        <p class="text-sm opacity-90">Built by developers, for developers. Join our growing community of contributors.</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                        <div class="text-3xl mb-3">🚀</div>
+                        <h3 class="font-bold text-lg mb-2">Always Improving</h3>
+                        <p class="text-sm opacity-90">Regular updates, new features, and fresh content added by our community.</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                        <div class="text-3xl mb-3">💝</div>
+                        <h3 class="font-bold text-lg mb-2">100% Free Forever</h3>
+                        <p class="text-sm opacity-90">No hidden costs, no premium tiers. Quality education accessible to all.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 rounded-xl p-6 max-w-2xl mx-auto">
+                    <h3 class="font-bold text-lg mb-3">🎯 Our Mission</h3>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        "We believe everyone deserves access to high-quality programming education. 
+                        BURGERSNET is committed to breaking down barriers and making coding skills 
+                        accessible to learners worldwide, regardless of their background or financial situation."
+                    </p>
+                    <div class="mt-4 text-xs opacity-75">
+                        - The BURGERSNET Development Team
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold">&lt;/&gt;</span>
+                            </div>
+                            <span class="font-bold">CodeMaster Academy</span>
+                        </div>
+                        <p class="text
